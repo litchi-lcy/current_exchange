@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>货币转换工具</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 20px auto; }
+        .container { padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input[type="number"], input[type="text"] { 
+            width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; 
+        }
+        button { 
+            background-color: #4CAF50; color: white; padding: 10px 15px; 
+            border: none; border-radius: 4px; cursor: pointer; 
+        }
+        button:hover { background-color: #45a049; }
+        .result { margin-top: 20px; padding: 10px; }
+        .success { background-color: #dff0d8; border: 1px solid #d6e9c6; color: #3c763d; }
+        .error { background-color: #f2dede; border: 1px solid #ebccd1; color: #a94442; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>货币转换器</h1>
+        <form method="POST">
+            <div class="form-group">
+                <label>金额：</label>
+                <input type="number" name="amount" step="0.01" required>
+            </div>
+            
+            <div class="form-group">
+                <label>从：</label>
+                <input type="text" name="from_cur" placeholder="如 USD" required>
+            </div>
+            
+            <div class="form-group">
+                <label>到：</label>
+                <input type="text" name="to_cur" placeholder="如 CNY" required>
+            </div>
+            
+            <button type="submit">转换</button>
+        </form>
+        
+        {% if result %}
+            <div class="result success">
+                <h3>转换结果：</h3>
+                <p>{{ result }}</p>
+            </div>
+        {% endif %}
+        
+        {% if error %}
+            <div class="result error">
+                <h3>错误：</h3>
+                <p>{{ error }}</p>
+            </div>
+        {% endif %}
+        
+        <div class="currency-tips">
+            <h4>常用货币代码：</h4>
+            <ul>
+                <li>USD - 美元</li>
+                <li>EUR - 欧元</li>
+                <li>GBP - 英镑</li>
+                <li>JPY - 日元</li>
+                <li>CNY - 人民币</li>
+                <li>CAD - 加拿大元</li>
+                <li>AUD - 澳大利亚元</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
